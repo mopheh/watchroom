@@ -1,0 +1,13 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Secrets: .env holds JWT_SECRET
+.env
+.env.*
+!.env.example
+
+# Logs and local files
+*.log
+*.tsbuildinfo
+.DS_Store
