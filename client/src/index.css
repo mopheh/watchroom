@@ -251,56 +251,162 @@ main {
   outline-offset: 2px;
 }
 
-/* — live comments over the picture — */
+/* — buttons over the picture — */
 
-.danmaku {
+.screen-tools {
   position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.flying {
-  position: absolute;
-  left: 100%;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
   display: flex;
-  align-items: baseline;
-  gap: var(--space-3);
-  white-space: nowrap;
-  font-size: clamp(14px, 1.7vw, 18px);
-  font-weight: 500;
+  gap: 8px;
+}
+
+.tool {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(14, 11, 7, 0.6);
+  backdrop-filter: blur(6px);
+  color: var(--color-text);
+  font-size: 19px;
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.tool:hover:not(:disabled),
+.tool:focus-visible {
+  opacity: 1;
+  background: rgba(14, 11, 7, 0.85);
+}
+
+.tool[aria-pressed='true'] {
   color: var(--color-accent-300);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 12px rgba(0, 0, 0, 0.6);
-  animation: dm-fly 9s linear forwards;
 }
 
-.flying-mine {
-  color: var(--color-neutral-100);
+.tool:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
-.flying-name {
+/* — live comments, in the style of a live stream's chat — */
+
+.feed {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Floating bottom-left over the picture, above the player's own controls */
+.feed-picture {
+  position: absolute;
+  left: 12px;
+  bottom: 56px;
+  z-index: 2;
+  width: min(72%, 340px);
+  max-height: 46%;
+  overflow: hidden;
+  justify-content: flex-end;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40%);
+  mask-image: linear-gradient(to bottom, transparent, #000 40%);
+}
+
+.feed-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  animation: feed-in 0.28s ease-out;
+}
+
+.feed-picture .feed-row {
+  padding: 5px 12px 5px 5px;
+  border-radius: 18px;
+  background: rgba(14, 11, 7, 0.5);
+  backdrop-filter: blur(6px);
+  animation: feed-in 0.28s ease-out, feed-out var(--out-time) ease-in var(--out-delay) forwards;
+}
+
+.feed-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: hsl(var(--hue) 42% 34%);
+  color: #fff;
   font-size: 12px;
-  opacity: 0.8;
+  font-weight: 600;
+}
+
+.feed-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.feed-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+}
+
+.feed-mine .feed-name {
+  color: var(--color-accent-300);
+}
+
+.feed-text {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* A scrolling chat below the picture, for small screens */
+.feed-panel {
+  flex: 1;
+  min-height: 0;
+  gap: 10px;
+  padding: var(--space-4) var(--space-6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.feed-empty {
+  margin: auto;
+  color: var(--color-neutral-500);
+  font-size: 14px;
+  text-align: center;
+}
+
+@keyframes feed-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes feed-out {
+  to { opacity: 0; transform: translateY(-6px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* Drifting text is motion; hold each comment still near the bottom of the picture
-     for as long as it would have been on screen instead */
-  .flying {
-    left: 50%;
-    top: auto !important;
-    bottom: 14%;
-    transform: translateX(-50%);
-    animation: fade-in 0.2s ease-out, dm-hold 9s linear forwards;
+  .feed-row {
+    animation-name: none;
+  }
+  .feed-picture .feed-row {
+    animation: feed-out var(--out-time) ease-in var(--out-delay) forwards;
   }
 }
 
-@keyframes dm-hold {
-  0%, 90% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-/* The pill under the picture */
+/* The comment pill */
 .comment-form {
   display: flex;
   gap: var(--space-2);
@@ -490,23 +596,210 @@ main {
   color: var(--color-neutral-400);
 }
 
+/* — full screen: the picture fills the window, the call sits beside it — */
+
+.no-scroll {
+  overflow: hidden;
+}
+
+.watch.full {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--rail-w, 220px);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0;
+  width: 100%;
+  height: 100dvh;
+  background: #000;
+}
+
+.watch.full.no-rail {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.watch.full.no-rail .side {
+  display: none;
+}
+
+.watch.full .stage {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  gap: 0;
+}
+
+.watch.full .screen {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.watch.full .file-picker,
+.watch.full .stage > .notice {
+  display: none;
+}
+
+.watch.full .side {
+  height: 100%;
+  padding: var(--space-4);
+  overflow-y: auto;
+  background: #0b0905;
+  border-left: 1px solid var(--color-divider);
+}
+
+/* Just the call: the rest is a tap away outside full screen */
+.watch.full .side-title,
+.watch.full .people,
+.watch.full .invite {
+  display: none;
+}
+
+/* Side by side in full screen: the pill floats over the picture with the comments */
+.watch.full:not(.stack) .comment-form {
+  position: absolute;
+  left: 12px;
+  bottom: 56px;
+  z-index: 3;
+  width: min(340px, 50%);
+  border-color: transparent;
+  background: rgba(14, 11, 7, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.watch.full:not(.stack) .feed-picture {
+  bottom: 112px;
+}
+
+@media (max-height: 500px) {
+  .watch.full {
+    --rail-w: 150px;
+  }
+}
+
+/* — stacked: picture on top, then the call strip, the chat and the pill — */
+
+.watch.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  /* the window less the top bar, so the chat fills what the picture leaves */
+  height: calc(100dvh - var(--topbar-h));
+}
+
+.watch.full.stack {
+  height: 100dvh;
+}
+
+.watch.stack .stage {
+  display: contents;
+}
+
+.watch.stack .screen {
+  flex: none;
+  width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.watch.stack .file-picker {
+  margin: var(--space-3) var(--space-6) 0;
+}
+
+.watch.stack .stage > .notice {
+  margin: var(--space-3) var(--space-6) 0;
+}
+
+.watch.stack .side {
+  order: 1;
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-6);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.watch.stack .side:empty,
+.watch.stack .side-title {
+  display: none;
+}
+
+.watch.stack .side .btn-block {
+  flex: none;
+  width: auto;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.watch.stack .tiles {
+  flex: none;
+  flex-direction: row;
+  gap: var(--space-3);
+}
+
+.watch.stack .tile {
+  flex: none;
+  width: 112px;
+}
+
+.watch.stack .people {
+  display: flex;
+  flex: none;
+  gap: var(--space-6);
+}
+
+.watch.stack .people li {
+  padding: 0;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.watch.stack .feed-panel {
+  order: 2;
+}
+
+.watch.stack .comment-form {
+  order: 3;
+  flex: none;
+  max-width: none;
+  margin: var(--space-3) var(--space-6) calc(var(--space-3) + env(safe-area-inset-bottom));
+}
+
+/* 16px stops iPhone Safari zooming the page in when the field is focused */
+.watch.stack .comment-form input {
+  font-size: 16px;
+}
+
+.watch.full.stack .side {
+  background: #0b0905;
+}
+
+.watch.full.stack .invite {
+  display: none;
+}
+
 @media (max-width: 900px) {
+  :root {
+    --topbar-h: 62px;
+  }
+
   .topbar,
   main {
     padding-inline: var(--space-6);
   }
 
-  .watch {
-    grid-template-columns: minmax(0, 1fr);
+  /* The picture runs edge to edge */
+  .main-wide {
+    padding: 0;
   }
 
-  .tiles {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-
-  .tile {
-    flex: 1 1 140px;
+  .main-wide > .notice {
+    margin: var(--space-3) var(--space-6);
   }
 
   .hero {

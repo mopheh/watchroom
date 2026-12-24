@@ -55,9 +55,7 @@ type State = {
   join: () => void
   leave: () => void
   showComments: boolean
-  commentSpeed: 'slow' | 'normal' | 'fast'
   setShowComments: (show: boolean) => void
-  setCommentSpeed: (speed: 'slow' | 'normal' | 'fast') => void
   sendPlayback: (update: PlaybackUpdate) => void
   sendComment: (text: string) => Promise<boolean>
   seekTo: (position: number) => void
@@ -109,10 +107,8 @@ export const useStore = create<State>()((set, get) => {
     clockOffset: 0,
     error: null,
     showComments: true,
-    commentSpeed: 'normal',
     setShowComments: (showComments) => set({ showComments }),
-    setCommentSpeed: (commentSpeed) => set({ commentSpeed }),
-
+  
     login: async (name) => {
       try {
         await api.login(name)

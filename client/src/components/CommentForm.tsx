@@ -3,8 +3,8 @@ import { useStore } from '../store.ts'
 
 const MAX_COMMENT_LENGTH = 500 // keep in step with the server
 
-// The pill under the picture. A comment is stamped with the video's current time and
-// drifts across the screen when everyone's playback reaches that moment.
+// The comment pill. A comment is stamped with the video's current time and joins
+// everyone's feed when their playback reaches that moment.
 export function CommentForm() {
   const sendComment = useStore((s) => s.sendComment)
   const [text, setText] = useState('')
@@ -23,7 +23,7 @@ export function CommentForm() {
     <form className="comment-form" onSubmit={submit}>
       <input
         aria-label="Live comment"
-        placeholder="Drop a live comment…"
+        placeholder="Say something…"
         value={text}
         maxLength={MAX_COMMENT_LENGTH}
         onChange={(e) => setText(e.target.value)}

@@ -24,6 +24,7 @@ export function FilePlayer({ children }: { children?: ReactNode }) {
             ref={videoRef}
             src={url}
             controls
+            controlsList="nofullscreen"
             playsInline
             onLoadedMetadata={() => setReady(true)}
             {...events}

@@ -105,7 +105,8 @@ export function YouTubePlayer({ videoId, children }: { videoId: string; children
           videoId,
           width: '100%',
           height: '100%',
-          playerVars: { playsinline: 1, rel: 0 },
+          // fs: 0 hides YouTube's own fullscreen button; ours takes the call and comments too
+          playerVars: { playsinline: 1, rel: 0, fs: 0 },
           events: {
             onReady: () => {
               if (cancelled) return

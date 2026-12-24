@@ -3,9 +3,7 @@ import { useStore } from '../store.ts'
 
 function SettingsDialog({ onClose }: { onClose: () => void }) {
   const showComments = useStore((s) => s.showComments)
-  const speed = useStore((s) => s.commentSpeed)
   const setShowComments = useStore((s) => s.setShowComments)
-  const setSpeed = useStore((s) => s.setCommentSpeed)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -37,18 +35,6 @@ function SettingsDialog({ onClose }: { onClose: () => void }) {
               <input type="radio" name="cm" checked={!showComments} onChange={() => setShowComments(false)} />
               Hide
             </label>
-          </div>
-        </fieldset>
-
-        <fieldset className="setting">
-          <legend>Comment speed</legend>
-          <div className="seg">
-            {(['slow', 'normal', 'fast'] as const).map((option) => (
-              <label className="seg-opt" key={option}>
-                <input type="radio" name="sp" checked={speed === option} onChange={() => setSpeed(option)} />
-                {option[0]!.toUpperCase() + option.slice(1)}
-              </label>
-            ))}
           </div>
         </fieldset>
 

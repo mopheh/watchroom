@@ -38,12 +38,6 @@
   color-scheme: dark;
 }
 
-/* A live comment crosses the screen right to left: its left edge starts at the
-   container's right edge and ends with its right edge at the container's left edge */
-@keyframes dm-fly {
-  from { left: 100%; transform: translateX(0); }
-  to { left: 0; transform: translateX(-100%); }
-}
 @keyframes fade-in {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
