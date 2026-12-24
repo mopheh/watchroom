@@ -1,177 +1,180 @@
-:root {
-  --bg: #0f1014;
-  --surface: #181a21;
-  --line: #2b2e38;
-  --text: #eef0f4;
-  --muted: #9ba1ad;
-  --accent: #ff5a4e;
-  --accent-text: #1a0503;
-  --radius: 12px;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  line-height: 1.5;
-  color-scheme: dark;
-  background: var(--bg);
-  color: var(--text);
-}
-
-* {
-  box-sizing: border-box;
-}
+/* App layout and the pieces the design system doesn't ship. Colors, type, spacing and
+   radii all come from the tokens in nocturne.css and theme.css. */
 
 body {
-  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(120% 80% at 50% 0%, var(--color-accent-900) 0%, var(--color-bg) 60%) fixed,
+    var(--color-bg);
 }
 
-.topbar {
-  padding: 1rem 1.5rem;
-  border-bottom: 1px solid var(--line);
+a {
+  color: var(--color-accent-300);
 }
-
-.brand {
-  font-weight: 700;
-}
-
-main {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 1.5rem;
-}
-
-h1 {
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
-  line-height: 1.15;
-  margin: 0 0 0.5rem;
-}
-
-h2 {
-  font-size: 1rem;
-  margin: 0;
+a:hover {
+  color: var(--color-accent-200);
 }
 
 .muted {
-  color: var(--muted);
+  color: var(--color-neutral-400);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.spin {
+  animation: spin 1.2s linear infinite;
+}
+
+/* — header — */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-4) var(--space-8);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: 500;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.brand i {
+  font-size: 20px;
+  color: var(--color-accent);
+}
+
+.topbar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.sync-tag {
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.sync-tag i {
+  font-size: 8px;
+}
+
+.sync-wait {
+  color: var(--color-neutral-400);
+}
+
+/* — pages — */
+
+main {
+  padding: var(--space-8);
+}
+
+.main-wide {
+  padding-top: var(--space-6);
 }
 
 .hero {
-  max-width: 560px;
-  margin: 8vh auto 0;
-}
-
-.card {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  margin-top: 1.25rem;
-  padding: 1.25rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  gap: var(--space-3);
+  max-width: 560px;
+  margin: 8vh 0 0 max(0px, calc((100% - 1180px) / 2));
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 2.1rem);
+}
+
+.hero p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
 }
 
 .row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
-.row input {
+.row .input {
   flex: 1 1 14rem;
+  width: auto;
 }
 
-label {
-  font-weight: 600;
-}
-
-input,
-button {
-  font: inherit;
-  min-height: 2.75rem;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-}
-
-input {
-  min-width: 0;
-  padding: 0 0.75rem;
-  background: var(--bg);
-  color: var(--text);
-}
-
-input[aria-invalid='true'] {
-  border-color: var(--accent);
-}
-
-button {
-  padding: 0 1rem;
-  background: var(--line);
-  color: var(--text);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-button:hover:not(:disabled) {
-  filter: brightness(1.15);
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-button.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-text);
-}
-
-button.big {
-  min-height: 3.5rem;
-  padding: 0 2rem;
-  font-size: 1.125rem;
-}
-
-button.link {
-  align-self: flex-start;
-  min-height: 2rem;
-  padding: 0;
-  background: none;
-  border: none;
-  color: var(--muted);
-  font-weight: 400;
-  text-decoration: underline;
+.input[aria-invalid='true'] {
+  border-color: var(--color-accent);
 }
 
 .field-error {
   margin: 0;
-  color: var(--accent);
+  color: var(--color-accent-300);
+  font-size: 13px;
+}
+
+.link-button {
+  align-self: flex-start;
+  color: var(--color-neutral-300);
 }
 
 .notice {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
-  margin: 0.75rem 0;
-  padding: 0.6rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
+  gap: var(--space-6);
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  font-size: 14px;
 }
 
 .notice-error {
-  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
 }
 
-.room {
+/* — watching — */
+
+.watch {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
-  gap: 1.5rem;
+  /* The picture column grows only as wide as a window-height picture can be, so the
+     sidebar sits beside it and the comment pill below it stays on screen
+     (190px covers the header above and the pill below) */
+  grid-template-columns: minmax(0, calc((100vh - 190px) * 16 / 9)) 240px;
+  justify-content: start;
+  gap: var(--space-8);
   align-items: start;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
 }
 
 .screen {
@@ -181,7 +184,8 @@ button.link {
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #000;
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .screen-fill {
@@ -198,75 +202,314 @@ button.link {
 
 .screen-note {
   position: relative;
-  padding: 0 1rem;
-  color: var(--muted);
+  margin: 0;
+  padding: 0 var(--space-6);
+  color: var(--color-neutral-400);
   text-align: center;
 }
 
+.join-gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.join-gate i {
+  font-size: 40px;
+  color: var(--color-accent);
+}
+
+.join-gate p {
+  margin: 0;
+  color: var(--color-neutral-300);
+}
+
+.join-button {
+  min-height: 44px;
+  padding-inline: var(--space-8);
+  border-radius: 999px;
+  font-size: 16px;
+}
+
 .file-picker {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
+  align-self: flex-start;
+  position: relative;
+  gap: var(--space-3);
 }
 
-.status {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--muted);
+.file-picker input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
 }
 
-.dot {
-  width: 0.6rem;
-  height: 0.6rem;
+.file-picker:has(input:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* — live comments over the picture — */
+
+.danmaku {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flying {
+  position: absolute;
+  left: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  white-space: nowrap;
+  font-size: clamp(14px, 1.7vw, 18px);
+  font-weight: 500;
+  color: var(--color-accent-300);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 12px rgba(0, 0, 0, 0.6);
+  animation: dm-fly 9s linear forwards;
+}
+
+.flying-mine {
+  color: var(--color-neutral-100);
+}
+
+.flying-name {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Drifting text is motion; hold each comment still near the bottom of the picture
+     for as long as it would have been on screen instead */
+  .flying {
+    left: 50%;
+    top: auto !important;
+    bottom: 14%;
+    transform: translateX(-50%);
+    animation: fade-in 0.2s ease-out, dm-hold 9s linear forwards;
+  }
+}
+
+@keyframes dm-hold {
+  0%, 90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* The pill under the picture */
+.comment-form {
+  display: flex;
+  gap: var(--space-2);
+  max-width: 480px;
+  padding: var(--space-1);
+  border-radius: 999px;
+  border: 1px solid var(--color-neutral-400);
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+}
+
+.comment-form:focus-within {
+  border-color: var(--color-accent);
+}
+
+.comment-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--space-6);
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 0;
   border-radius: 50%;
+  background: var(--color-neutral-100);
+  color: var(--color-bg);
+  font-size: 16px;
+  cursor: pointer;
 }
 
-.dot-on {
-  background: #3ecf8e;
+.send:hover:not(:disabled) {
+  background: var(--color-accent-200);
 }
 
-.dot-wait {
-  background: #f5b942;
+.send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
+
+/* — sidebar — */
 
 .side {
-  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.side-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.tiles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.tile {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: linear-gradient(160deg, var(--color-neutral-800), var(--color-neutral-900));
+  box-shadow: var(--shadow-md);
+}
+
+.tile video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tile .mirror {
+  transform: scaleX(-1);
+}
+
+.tile-avatar {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, var(--color-neutral-800), var(--color-neutral-900));
+}
+
+.tile figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-3);
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tile-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tile-btn {
+  width: 28px;
+  height: 28px;
+  color: var(--color-text);
+}
+
+.tile-btn[aria-pressed='true'] {
+  color: var(--color-accent-300);
 }
 
 .people {
   list-style: none;
-  margin: 0 0 0.5rem;
+  margin: 0;
   padding: 0;
 }
 
 .people li {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.35rem 0;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
   overflow-wrap: anywhere;
+  font-size: 14px;
 }
 
 .avatar {
   display: grid;
   place-items: center;
   flex: none;
-  width: 2rem;
-  height: 2rem;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: var(--line);
-  font-weight: 700;
+  background: var(--color-neutral-700);
+  font-size: 13px;
+  font-weight: 500;
 }
 
-@media (max-width: 800px) {
+.tile-avatar .avatar {
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+}
+
+/* — settings dialog — */
+
+.dialog-backdrop {
+  z-index: 50;
+}
+
+.setting {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.setting .seg {
+  align-self: flex-start;
+}
+
+.setting legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  font-size: 12px;
+  color: var(--color-neutral-400);
+}
+
+@media (max-width: 900px) {
+  .topbar,
   main {
-    padding: 1rem;
+    padding-inline: var(--space-6);
   }
 
-  .room {
+  .watch {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tiles {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .tile {
+    flex: 1 1 140px;
+  }
+
+  .hero {
+    margin-top: 4vh;
   }
 }

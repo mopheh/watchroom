@@ -1,0 +1,57 @@
+/* Reel for Two: the warm amber palette from the v4 design, laid over the Nocturne
+   tokens in nocturne.css. Only values differ here; the component classes are shared. */
+:root {
+  --color-bg: #0e0b07;
+  --color-surface: #1b1610;
+  --color-text: #f6f0e4;
+  --color-accent: #e6a63f;
+  --color-accent-2: #e6a63f;
+  --color-divider: color-mix(in srgb, #f6f0e4 16%, transparent);
+
+  --color-neutral-100: #f8f2e7;
+  --color-neutral-200: #ebe2d2;
+  --color-neutral-300: #d5c9b4;
+  --color-neutral-400: #b5a891;
+  --color-neutral-500: #938773;
+  --color-neutral-600: #746a58;
+  --color-neutral-700: #575042;
+  --color-neutral-800: #3d372d;
+  --color-neutral-900: #27231c;
+
+  --color-accent-100: #fff4de;
+  --color-accent-200: #fde3ae;
+  --color-accent-300: #f7ca74;
+  --color-accent-400: #efb550;
+  --color-accent-500: #e6a63f;
+  --color-accent-600: #bb8124;
+  --color-accent-700: #8b5f19;
+  --color-accent-800: #5d4013;
+  --color-accent-900: #33240d;
+
+  --font-heading: 'Outfit', system-ui, sans-serif;
+  --font-body: 'Outfit', system-ui, sans-serif;
+
+  --shadow-sm: 0 0 0 1px #3d372d;
+  --shadow-md: 0 0 0 1px #575042, 0 6px 18px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 0 0 1px #938773, 0 16px 40px rgba(0, 0, 0, 0.65);
+
+  color-scheme: dark;
+}
+
+/* A live comment crosses the screen right to left: its left edge starts at the
+   container's right edge and ends with its right edge at the container's left edge */
+@keyframes dm-fly {
+  from { left: 100%; transform: translateX(0); }
+  to { left: 0; transform: translateX(-100%); }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes talk {
+  0%, 100% { box-shadow: 0 0 0 1px var(--color-accent-500); }
+  50% { box-shadow: 0 0 0 3px var(--color-accent-500), 0 0 24px var(--color-accent-700); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

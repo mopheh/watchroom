@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { expectedPosition } from '../playback.ts'
 import { useStore } from '../store.ts'
 import { loadYouTubeApi, YT_STATE, type YouTubePlayer as Player } from '../youtube.ts'
@@ -14,7 +14,8 @@ const roomNow = () => {
   return { status: playback.status, position: expectedPosition(playback, Date.now() + clockOffset) }
 }
 
-export function YouTubePlayer({ videoId }: { videoId: string }) {
+// `children` are drawn over the picture, such as the live comments
+export function YouTubePlayer({ videoId, children }: { videoId: string; children?: ReactNode }) {
   const containerRef = useRef<HTMLDivElement>(null)
   const playerRef = useRef<Player | null>(null)
   const started = useRef(false) // has this player played at least once?
@@ -196,6 +197,7 @@ export function YouTubePlayer({ videoId }: { videoId: string }) {
       <div className="screen">
         <div className="screen-fill" ref={containerRef} />
         {!ready && !problem && <p className="screen-note">Loading video…</p>}
+        {children}
       </div>
       {problem && <p className="notice notice-error">{problem}</p>}
       {blocked && !problem && (

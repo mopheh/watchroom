@@ -1,5 +1,8 @@
 import { useState } from 'react'
 import { useStore } from '../store.ts'
+import { CallPanel } from './CallPanel.tsx'
+import { CommentForm } from './CommentForm.tsx'
+import { Danmaku } from './Danmaku.tsx'
 import { FilePlayer } from './FilePlayer.tsx'
 import { YouTubePlayer } from './YouTubePlayer.tsx'
 
@@ -20,6 +23,7 @@ function InviteButton() {
   if (result === 'failed') {
     return (
       <input
+        className="input"
         aria-label="Invite link"
         readOnly
         value={location.href}
@@ -29,7 +33,8 @@ function InviteButton() {
   }
 
   return (
-    <button className="primary" onClick={copy}>
+    <button className="btn btn-secondary btn-block" onClick={copy}>
+      <i className={result === 'copied' ? 'ph ph-check' : 'ph ph-copy'} aria-hidden="true" />
       {result === 'copied' ? 'Link copied' : 'Copy invite link'}
     </button>
   )
@@ -39,56 +44,55 @@ export function Room() {
   const connection = useStore((s) => s.connection)
   const online = useStore((s) => s.online)
   const movie = useStore((s) => s.movie)
-  const status = useStore((s) => s.playback?.status)
   const join = useStore((s) => s.join)
-  const leave = useStore((s) => s.leave)
 
   return (
-    <div className="room">
+    <div className="watch">
       <section className="stage">
         {/* A click is also what lets the browser start playback later */}
         {!movie ? (
           <div className="screen">
-            <button className="primary big" onClick={join} disabled={connection !== 'idle'}>
-              {connection === 'idle' ? 'Tap to join' : 'Joining…'}
-            </button>
+            <div className="join-gate">
+              <i className="ph ph-popcorn" aria-hidden="true" />
+              <p>Ready when you are</p>
+              <button className="btn btn-primary join-button" onClick={join} disabled={connection !== 'idle'}>
+                {connection === 'idle' ? 'Tap to join' : 'Joining…'}
+              </button>
+            </div>
           </div>
         ) : movie.movie_source === 'youtube' ? (
-          <YouTubePlayer videoId={movie.movie_id} />
+          <YouTubePlayer videoId={movie.movie_id}>
+            <Danmaku />
+          </YouTubePlayer>
         ) : (
-          <FilePlayer />
+          <FilePlayer>
+            <Danmaku />
+          </FilePlayer>
         )}
 
-        {movie && (
-          <p className="status" role="status">
-            <span className={`dot ${connection === 'joined' ? 'dot-on' : 'dot-wait'}`} />
-            {connection !== 'joined'
-              ? 'Reconnecting…'
-              : status === 'playing'
-                ? 'Playing in sync'
-                : 'Paused for everyone'}
-          </p>
-        )}
+        {movie && <CommentForm />}
       </section>
 
-      <aside className="card side">
-        <h2>Watching now {movie && <span className="muted">{online.length}</span>}</h2>
+      <aside className="side">
+        <h2 className="side-title">In the room</h2>
         {movie ? (
-          <ul className="people">
-            {online.map((user) => (
-              <li key={user.id}>
-                <span className="avatar" aria-hidden="true">
-                  {user.name.slice(0, 1).toUpperCase()}
-                </span>
-                {user.name}
-              </li>
-            ))}
-          </ul>
+          <>
+            <CallPanel />
+            <ul className="people">
+              {online.map((user) => (
+                <li key={user.id}>
+                  <span className="avatar" aria-hidden="true">
+                    {user.name.slice(0, 1).toUpperCase()}
+                  </span>
+                  {user.name}
+                </li>
+              ))}
+            </ul>
+          </>
         ) : (
           <p className="muted">Join to see who's here.</p>
         )}
         <InviteButton />
-        <button onClick={leave}>Leave room</button>
       </aside>
     </div>
   )

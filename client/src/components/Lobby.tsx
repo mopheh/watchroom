@@ -14,25 +14,29 @@ export function Login() {
 
   return (
     <section className="hero">
+      <span className="card-kicker">{invited ? 'Invitation' : 'Movie night'}</span>
       <h1>{invited ? "You're invited" : 'Watch together, in sync'}</h1>
       <p className="muted">
         {invited
           ? 'Pick a name so the others know who joined.'
           : 'Play, pause and skip as one, wherever everyone is.'}
       </p>
-      <form className="card" onSubmit={submit}>
-        <label htmlFor="name">Your name</label>
-        <div className="row">
-          <input
-            id="name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Ada"
-            maxLength={40}
-            autoComplete="nickname"
-            required
-          />
-          <button className="primary">Continue</button>
+      <form className="panel" onSubmit={submit}>
+        <div className="field">
+          <label htmlFor="name">Your name</label>
+          <div className="row">
+            <input
+              id="name"
+              className="input"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="e.g. Ada"
+              maxLength={40}
+              autoComplete="nickname"
+              required
+            />
+            <button className="btn btn-primary">Continue</button>
+          </div>
         </div>
       </form>
     </section>
@@ -78,26 +82,31 @@ export function Lobby() {
 
   return (
     <section className="hero">
+      <span className="card-kicker">Movie night</span>
       <h1>What are we watching?</h1>
 
-      <form className="card" onSubmit={submitLink}>
-        <label htmlFor="link">YouTube link</label>
-        <div className="row">
-          <input
-            id="link"
-            value={link}
-            onChange={(e) => {
-              setLink(e.target.value)
-              setLinkError(false)
-            }}
-            placeholder="https://www.youtube.com/watch?v=…"
-            aria-invalid={linkError}
-            aria-describedby={linkError ? 'link-error' : undefined}
-            required
-          />
-          <button className="primary" disabled={busy}>
-            Create room
-          </button>
+      <form className="panel" onSubmit={submitLink}>
+        <div className="field">
+          <label htmlFor="link">YouTube link</label>
+          <div className="row">
+            <input
+              id="link"
+              className="input"
+              value={link}
+              onChange={(e) => {
+                setLink(e.target.value)
+                setLinkError(false)
+              }}
+              placeholder="https://www.youtube.com/watch?v=…"
+              aria-invalid={linkError}
+              aria-describedby={linkError ? 'link-error' : undefined}
+              required
+            />
+            <button className="btn btn-primary" disabled={busy}>
+              <i className="ph ph-popcorn" aria-hidden="true" />
+              Create room
+            </button>
+          </div>
         </div>
         {linkError && (
           <p id="link-error" className="field-error">
@@ -107,25 +116,29 @@ export function Lobby() {
         {/* Both users pick the same local file, so the movie ID is a placeholder */}
         <button
           type="button"
-          className="link"
+          className="btn btn-ghost link-button"
           disabled={busy}
           onClick={() => create('upload', 'local-file')}
         >
+          <i className="ph ph-film-strip" aria-hidden="true" />
           Or watch a file from your device
         </button>
       </form>
 
-      <form className="card" onSubmit={submitInvite}>
-        <label htmlFor="invite">Have an invite?</label>
-        <div className="row">
-          <input
-            id="invite"
-            value={invite}
-            onChange={(e) => setInvite(e.target.value)}
-            placeholder="Paste the invite link or room ID"
-            required
-          />
-          <button>Join room</button>
+      <form className="panel" onSubmit={submitInvite}>
+        <div className="field">
+          <label htmlFor="invite">Have an invite?</label>
+          <div className="row">
+            <input
+              id="invite"
+              className="input"
+              value={invite}
+              onChange={(e) => setInvite(e.target.value)}
+              placeholder="Paste the invite link or room ID"
+              required
+            />
+            <button className="btn btn-secondary">Join room</button>
+          </div>
         </div>
       </form>
     </section>
