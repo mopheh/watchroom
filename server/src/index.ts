@@ -1,4 +1,6 @@
 import { createServer } from 'node:http'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import express from 'express'
 import { createGuestToken, requireAuth } from './auth.js'
 import { createRoom, getRoom } from './rooms.js'
@@ -62,6 +64,14 @@ app.get('/rooms/:roomId', async (req, res) => {
     }
 
     res.json(room)
+})
+
+// Serve the built client (npm run build in client/). This goes after the API routes so
+// they match first; anything else that isn't a file gets index.html.
+const clientDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist')
+app.use(express.static(clientDist))
+app.get('/{*splat}', (req, res) => {
+    res.sendFile(path.join(clientDist, 'index.html'))
 })
 
 const port = Number(process.env.PORT) || 3000
